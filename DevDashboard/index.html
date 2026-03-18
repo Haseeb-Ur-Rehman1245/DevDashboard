@@ -1,1 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevDashboard - Personal Developer Command Center</title>
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="https://dummyimage.com/192x192/0b1020/6ee7b7&text=%3C%2F%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="brand-logo">&lt;/&gt;</div>
+        <div>
+          <h1>DevDashboard</h1>
+          <p>Personal Developer Command Center</p>
+        </div>
+      </div>
 
+      <div class="sidebar-section">
+        <label for="commandSearch" class="label">Docs & Commands Search</label>
+        <div class="search-shell">
+          <input id="commandSearch" type="text" placeholder="Search docs, commands, websites..." />
+          <div id="searchResults" class="search-results"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <label for="githubUsername" class="label">GitHub Username</label>
+        <div class="input-group">
+          <input id="githubUsername" type="text" placeholder="e.g. torvalds" />
+          <button id="saveGithubBtn" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <label for="cityInput" class="label">Weather City</label>
+        <div class="input-group">
+          <input id="cityInput" type="text" placeholder="e.g. London" />
+          <button id="saveCityBtn" class="btn btn-secondary">Save</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section sidebar-tools">
+        <button id="themeToggle" class="btn btn-secondary full-btn">Toggle Theme</button>
+        <button id="exportConfigBtn" class="btn btn-secondary full-btn">Export Config</button>
+        <label class="btn btn-ghost full-btn file-label">
+          Import Config
+          <input id="importConfigInput" type="file" accept="application/json" hidden />
+        </label>
+        <button id="installBtn" class="btn btn-primary full-btn hidden">Install App</button>
+      </div>
+
+      <div class="sidebar-section shortcut-panel">
+        <p class="label">Keyboard Shortcuts</p>
+        <div class="shortcut-list">
+          <div><kbd>/</kbd><span>Focus search</span></div>
+          <div><kbd>T</kbd><span>Toggle theme</span></div>
+          <div><kbd>G</kbd><span>Refresh GitHub</span></div>
+          <div><kbd>W</kbd><span>Refresh weather</span></div>
+          <div><kbd>Q</kbd><span>Refresh quote</span></div>
+          <div><kbd>P</kbd><span>Start / pause timer</span></div>
+          <div><kbd>N</kbd><span>Focus task input</span></div>
+          <div><kbd>E</kbd><span>Export config</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar glass">
+        <div>
+          <p class="eyebrow">Developer Workspace</p>
+          <h2>Welcome back, builder.</h2>
+        </div>
+        <div class="topbar-meta">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            System Ready
+          </div>
+          <div id="currentDate" class="date-display"></div>
+        </div>
+      </header>
+
+      <section id="dashboardGrid" class="dashboard-grid">
+        <article class="widget-card glass" draggable="true" data-widget="github" data-size="medium">
+          <div class="widget-header">
+            <div>
+              <p class="widget-tag">GitHub</p>
+              <h3>Profile Stats</h3>
+            </div>
+            <div class="widget-actions">
+              <select class="size-select" data-size-control="github">
+                <option value="small">S</option>
+                <option value="medium" selected>M</option>
+                <option value="large">L</option>
+              </select>
+              <button class="drag-handle">⋮⋮</button>
+            </div>
+          </div>
+          <div id="githubContent" class="widget-body">
+            <div class="loading-state">Loading GitHub profile...</div>
+          </div>
+        </article>
+
+        <article class="widget-card glass" draggable="true" data-widget="contributions" data-size="large">
+          <div class="widget-header">
+            <div>
+              <p class="widget-tag">GitHub</p>
+              <h3>Contribution Graph</h3>
+            </div>
+            <div class="widget-actions">
+              <select class="size-select" data-size-control="contributions">
+                <option value="small">S</option>
+                <option value="medium">M</option>
+                <option value="large" selected>L</option>
+              </select>
+              <button class="drag-handle">⋮⋮</button>
+            </div>
+          </div>
+          <div id="contributionContent" class="widget-body">
+            <div class="loading-state">Loading contributions...</div>
+          </div>
+        </article>
+
+        <article class="widget-card glass" draggable="true" data-widget="weather" data-size="medium">
+          <div class="widget-header">
+            <div>
+              <p class="widget-tag">Weather</p>
+              <h3>Local Forecast</h3>
+            </div>
+            <div class="widget-actions">
+              <select class="size-select" data-size-control="weather">
+                <option value="small">S</option>
+                <option value="medium" selected>M</option>
+                <option value="large">L</option>
+              </select>
+              <button class="drag-handle">⋮⋮</button>
+            </div>
+          </div>
+          <div id="weatherContent" class="widget-body">
+            <div class="loading-state">Loading weather...</div>
+          </div>
+        </article>
+
+        <article class="widget-card glass" draggable="true" data-widget="quote" data-size="small">
+          <div class="widget-header">
+            <div>
+              <p class="widget-tag">Motivation</p>
+              <h3>Daily Coding Quote</h3>
+            </div>
+            <div class="widget-actions">
+              <select class="size-select" data-size-control="quote">
+                <option value="small" selected>S</option>
+                <option value="medium">M</option>
+                <option value="large">L</option>
+              </select>
+              <button class="drag-handle">⋮⋮</button>
+            </div>
+          </div>
+          <div id="quoteContent" class="widget-body">
+            <div class="loading-state">Loading quote...</div>
+          </div>
+        </article>
+
+        <article class="widget-card glass" draggable="true" data-widget="timer" data-size="small">
+          <div class="widget-header">
+            <div>
+              <p class="widget-tag">Focus</p>
+              <h3>Productivity Timer</h3>
+            </div>
+            <div class="widget-actions">
+              <select class="size-select" data-size-control="timer">
+                <option value="small" selected>S</option>
+                <option value="medium">M</option>
+                <option value="large">L</option>
+              </select>
+              <button class="drag-handle">⋮⋮</button>
+            </div>
+          </div>
+          <div class="widget-body timer-widget">
+            <div id="timerDisplay" class="timer-display">25:00</div>
+            <div class="timer-controls">
+              <button id="startTimerBtn" class="btn btn-primary">Start</button>
+              <button id="pauseTimerBtn" class="btn btn-secondary">Pause</button>
+              <button id="resetTimerBtn" class="btn btn-ghost">Reset</button>
+            </div>
+            <div class="timer-presets">
+              <button class="preset-btn" data-minutes="25">Pomodoro</button>
+              <button class="preset-btn" data-minutes="15">Quick Focus</button>
+              <button class="preset-btn" data-minutes="5">Break</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="widget-card glass" draggable="true" data-widget="bookmarks" data-size="medium">
+          <div class="widget-header">
+            <div>
+              <p class="widget-tag">Links</p>
+              <h3>Bookmarks</h3>
+            </div>
+            <div class="widget-actions">
+              <select class="size-select" data-size-control="bookmarks">
+                <option value="small">S</option>
+                <option value="medium" selected>M</option>
+                <option value="large">L</option>
+              </select>
+              <button class="drag-handle">⋮⋮</button>
+            </div>
+          </div>
+          <div class="widget-body">
+            <form id="bookmarkForm" class="bookmark-form">
+              <input id="bookmarkName" type="text" placeholder="Link name" required />
+              <input id="bookmarkURL" type="url" placeholder="https://example.com" required />
+              <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+            <ul id="bookmarkList" class="bookmark-list"></ul>
+          </div>
+        </article>
+
+        <article class="widget-card glass" draggable="true" data-widget="tasks" data-size="medium">
+          <div class="widget-header">
+            <div>
+              <p class="widget-tag">Tasks</p>
+              <h3>Task List & Notes</h3>
+            </div>
+            <div class="widget-actions">
+              <select class="size-select" data-size-control="tasks">
+                <option value="small">S</option>
+                <option value="medium" selected>M</option>
+                <option value="large">L</option>
+              </select>
+              <button class="drag-handle">⋮⋮</button>
+            </div>
+          </div>
+          <div class="widget-body">
+            <form id="taskForm" class="task-form">
+              <input id="taskInput" type="text" placeholder="Add a task..." required />
+              <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+            <ul id="taskList" class="task-list"></ul>
+            <textarea id="notesArea" class="notes-area" placeholder="Write notes..."></textarea>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
